@@ -1,6 +1,11 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask, request, jsonify
 
+load_dotenv()
+
 app = Flask(__name__)
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-key')
 
 # Base de datos en memoria
 estudiantes = []
@@ -110,4 +115,9 @@ def eliminar_estudiante(id):
 # Ejecutar aplicación
 # ==============================
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(
+        debug=os.environ.get('FLASK_DEBUG', '1') == '1',
+        host=os.environ.get('FLASK_RUN_HOST', '0.0.0.0'),
+        port=int(os.environ.get('FLASK_RUN_PORT', 5000))
+    )
+
